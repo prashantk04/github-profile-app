@@ -1,0 +1,158 @@
+/* src/components/repositories/RepositoriesTab.css */
+.repos-tab {
+  width: 100%;
+}
+
+.repos-tab__filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.repos-tab__search {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-canvas-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  padding: 5px 12px;
+}
+
+.repos-tab__search svg {
+  color: var(--color-fg-muted);
+  flex-shrink: 0;
+}
+
+.repos-tab__search input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--color-fg-default);
+  font-size: 14px;
+  font-family: inherit;
+  flex: 1;
+}
+
+.repos-tab__search input::placeholder {
+  color: var(--color-fg-muted);
+}
+
+.repos-tab__filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.repos-tab__select {
+  background-color: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  color: var(--color-fg-default);
+  font-size: 14px;
+  font-family: inherit;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.repos-tab__count {
+  font-size: 14px;
+  color: var(--color-fg-muted);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border-default);
+  margin-bottom: 0;
+}
+
+.repos-tab__list {
+  list-style: none;
+}
+
+.repos-tab__item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border-muted);
+}
+
+.repos-tab__item:last-child {
+  border-bottom: none;
+}
+
+.repos-tab__item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.repos-tab__item-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-accent-fg);
+}
+
+.repos-tab__item-name:hover {
+  text-decoration: underline;
+}
+
+.repos-tab__item-visibility {
+  font-size: 12px;
+  color: var(--color-fg-muted);
+  border: 1px solid var(--color-border-default);
+  border-radius: 20px;
+  padding: 0 7px;
+  line-height: 20px;
+}
+
+.repos-tab__item-desc {
+  font-size: 14px;
+  color: var(--color-fg-muted);
+  margin-bottom: 8px;
+  max-width: 600px;
+}
+
+.repos-tab__item-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.repos-tab__item-lang {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+
+.repos-tab__lang-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.repos-tab__item-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+
+.repos-tab__item-stat svg {
+  color: var(--color-fg-muted);
+}
+
+.repos-tab__item-updated {
+  font-size: 12px;
+  color: var(--color-fg-muted);
+}
+
+.repos-tab__empty {
+  padding: 48px;
+  text-align: center;
+  color: var(--color-fg-muted);
+}

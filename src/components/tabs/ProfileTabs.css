@@ -1,0 +1,129 @@
+/* src/components/tabs/ProfileTabs.css */
+
+/* ── Tab bar container ───────────────────────────────────────────────────── */
+.ptabs {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-default);
+  background: #161b22; /* match navbar background */
+  padding: 0 16px;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.ptabs::-webkit-scrollbar { display: none; }
+
+/* ── Tab button ─────────────────────────────────────────────────────────── */
+.pt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: inherit;
+  color: var(--color-fg-muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;       /* overlap the container border */
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.12s, border-color 0.12s;
+}
+.pt-btn:hover {
+  color: var(--color-fg-default);
+  border-bottom-color: var(--color-border-default);
+}
+.pt-btn--active {
+  color: var(--color-fg-default);
+  font-weight: 600;
+  border-bottom-color: #f78166;  /* GitHub's salmon/orange active indicator */
+}
+.pt-btn svg { fill: currentColor; flex-shrink: 0; }
+
+/* On mobile (< 544px) hide icons inside tabs */
+@media (max-width: 543px) {
+  .pt-btn svg { display: none; }
+}
+
+/* ── Count badge ─────────────────────────────────────────────────────────── */
+.pt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-fg-default);
+  background: var(--color-neutral-muted);
+  border-radius: 20px;
+}
+
+/* ── Responsive visibility ───────────────────────────────────────────────── */
+
+/* pt-hide-sm  = visible ≥ 768px, hidden < 768px  (Packages, Stars) */
+/* pt-hide-xs  = visible ≥ 544px, hidden < 544px  (Projects)        */
+/* pt-show-sm  = hidden ≥ 768px, visible < 768px  (More button)     */
+
+.pt-show-sm { display: none; }
+/* default: pt-hide-sm and pt-hide-xs are visible (inline-flex via pt-btn) */
+
+@media (max-width: 767px) {
+  .pt-hide-sm { display: none; }
+  .pt-show-sm { display: flex; align-items: center; position: relative; }
+}
+
+@media (max-width: 543px) {
+  .pt-hide-xs { display: none; }
+  /* Projects moves into More at this width */
+  .pt-more__item--xs { display: flex !important; }
+}
+
+/* ── More dropdown ───────────────────────────────────────────────────────── */
+.pt-more { position: relative; }
+
+.pt-more__trigger { gap: 4px; }
+.pt-more__trigger--open {
+  color: var(--color-fg-default);
+  border-bottom-color: var(--color-border-default);
+}
+
+.pt-more__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 160px;
+  background: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(1,4,9,.6);
+  z-index: 300;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.pt-more__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--color-fg-default);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+}
+.pt-more__item:hover { background: rgba(177,186,196,.12); }
+.pt-more__item svg   { fill: currentColor; }
+
+/* Projects item only appears in dropdown at < 544px */
+.pt-more__item--xs { display: none; }

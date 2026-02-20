@@ -1,0 +1,441 @@
+/* src/components/profile/ProfileSidebar.css */
+
+/* ─────────────────────────────────────────────
+   BASE (Desktop ≥ 1012px) — classic left sidebar
+   ───────────────────────────────────────────── */
+.profile-sidebar {
+  width: 296px;
+  flex-shrink: 0;
+}
+
+/* Avatar block — full-width circle on desktop */
+.profile-sidebar__avatar-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+/* The avatar container itself */
+.profile-sidebar__avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-default);
+  overflow: hidden;
+  background-color: var(--color-canvas-subtle);
+  display: block;
+}
+
+.profile-sidebar__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-sidebar__avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  font-weight: 700;
+  color: white;
+}
+
+/* Emoji status button — bottom-right of avatar on desktop */
+.profile-sidebar__emoji-btn {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background-color: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  z-index: 1;
+}
+
+.profile-sidebar__emoji-btn:hover {
+  background-color: var(--color-border-default);
+}
+
+/* Name info block — below avatar on desktop, beside it on mobile */
+.profile-sidebar__name-block {
+  margin-bottom: 8px;
+  margin-top: 12px; /* visible gap between avatar and name */
+}
+
+.profile-sidebar__name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-fg-default);
+  line-height: 1.25;
+  display: block;
+}
+
+.profile-sidebar__username-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-sidebar__username {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--color-fg-muted);
+}
+
+.profile-sidebar__pronouns {
+  font-size: 14px;
+  color: var(--color-fg-muted);
+  font-weight: 400;
+}
+
+/* Status badge (e.g. "For the love of Development ⚡") */
+.profile-sidebar__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--color-fg-default);
+  margin-bottom: 8px;
+  padding: 4px 0;
+}
+
+.profile-sidebar__status-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Bio */
+.profile-sidebar__bio {
+  font-size: 14px;
+  color: var(--color-fg-default);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Follow / Edit buttons */
+.profile-sidebar__follow-btn,
+.profile-sidebar__edit-btn {
+  display: block;
+  width: 100%;
+  padding: 5px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-fg-default);
+  background-color: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background-color 0.15s, border-color 0.15s;
+  font-family: inherit;
+}
+
+.profile-sidebar__follow-btn:hover,
+.profile-sidebar__edit-btn:hover {
+  background-color: #21262d;
+  border-color: #8b949e;
+}
+
+/* Stats (followers · following) */
+.profile-sidebar__stats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--color-fg-muted);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.profile-sidebar__stats svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--color-fg-muted);
+  flex-shrink: 0;
+}
+
+.profile-sidebar__stats a {
+  color: var(--color-fg-default);
+  font-weight: 600;
+}
+
+.profile-sidebar__stats a:hover {
+  color: var(--color-accent-fg);
+  text-decoration: none;
+}
+
+.profile-sidebar__stats-dot {
+  color: var(--color-fg-subtle);
+}
+
+/* Meta links (location, email, twitter, web) */
+.profile-sidebar__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.profile-sidebar__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-fg-muted);
+  overflow: hidden;
+}
+
+.profile-sidebar__meta-item svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--color-fg-muted);
+  flex-shrink: 0;
+}
+
+.profile-sidebar__meta-item a,
+.profile-sidebar__meta-item span {
+  color: var(--color-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-sidebar__meta-item a:hover {
+  color: var(--color-accent-fg);
+  text-decoration: none;
+}
+
+/* Section titles (Achievements, Organizations) */
+.profile-sidebar__section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-fg-default);
+  margin-bottom: 8px;
+  margin-top: 16px;
+}
+
+/* Achievements */
+.profile-sidebar__achievements {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-sidebar__achievement {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border: 2px solid var(--color-border-default);
+  background-color: var(--color-canvas-subtle);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-sidebar__achievement:hover {
+  transform: scale(1.1);
+  border-color: var(--color-accent-fg);
+}
+
+.profile-sidebar__achievement-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -4px;
+  background-color: var(--color-canvas-default);
+  color: var(--color-fg-muted);
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 4px;
+  border: 1px solid var(--color-border-default);
+}
+
+/* Organizations */
+.profile-sidebar__organizations {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-sidebar__org {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-canvas-subtle);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.profile-sidebar__org:hover {
+  opacity: 0.8;
+}
+
+.profile-sidebar__org img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Block or Report link */
+.profile-sidebar__block-link {
+  display: block;
+  font-size: 12px;
+  color: var(--color-fg-muted);
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+.profile-sidebar__block-link:hover {
+  color: var(--color-danger-fg);
+  text-decoration: underline;
+}
+
+/* ─── Skeleton loading states ─────────────── */
+.profile-sidebar__skeleton-circle {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    var(--color-canvas-subtle) 25%,
+    #21262d 50%,
+    var(--color-canvas-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  margin-bottom: 16px;
+}
+
+.profile-sidebar__skeleton-text {
+  height: 16px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-canvas-subtle) 25%,
+    #21262d 50%,
+    var(--color-canvas-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — Tablet / Mobile (≤ 1011px)
+   Sidebar goes full-width above the content.
+   Avatar shrinks and sits INLINE with name/username.
+   ───────────────────────────────────────────── */
+@media (max-width: 1011px) {
+  .profile-sidebar {
+    width: 100%;
+  }
+
+  /* Top row: small avatar left, name block right */
+  .profile-sidebar__avatar-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  /* Shrink avatar to ~68px on tablet */
+  .profile-sidebar__avatar {
+    width: 68px;
+    height: 68px;
+    aspect-ratio: unset;
+    flex-shrink: 0;
+  }
+
+  .profile-sidebar__avatar-placeholder {
+    font-size: 28px;
+  }
+
+  /* Emoji btn tucks inside the avatar area */
+  .profile-sidebar__emoji-btn {
+    bottom: 2px;
+    right: 2px;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  /* Name block sits beside the avatar */
+  .profile-sidebar__name-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 0;
+    padding-top: 4px;
+  }
+
+  .profile-sidebar__name {
+    font-size: 20px;
+  }
+
+  .profile-sidebar__username {
+    font-size: 16px;
+  }
+
+  .profile-sidebar__pronouns {
+    font-size: 13px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   SMALL MOBILE (≤ 544px) — tighten spacing
+   ───────────────────────────────────────────── */
+@media (max-width: 544px) {
+  .profile-sidebar__avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .profile-sidebar__avatar-placeholder {
+    font-size: 22px;
+  }
+
+  .profile-sidebar__name {
+    font-size: 16px;
+  }
+
+  .profile-sidebar__username {
+    font-size: 14px;
+  }
+
+  .profile-sidebar__emoji-btn {
+    display: none;
+  }
+
+  .profile-sidebar__section-title {
+    margin-top: 12px;
+  }
+}

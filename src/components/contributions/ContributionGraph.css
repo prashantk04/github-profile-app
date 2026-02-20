@@ -1,0 +1,470 @@
+/* src/components/contributions/ContributionGraph.css */
+
+/* ─────────────────────────────────────────────────────
+   OUTER SECTION
+   ───────────────────────────────────────────────────── */
+.contrib-section {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────────────
+   GRAPH ROW — main column (card + activity) + year col
+   ───────────────────────────────────────────────────── */
+.contrib-section__graph-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Left: takes all remaining space */
+.contrib-section__main-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Title above the combined card */
+.contrib-section__title {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-fg-default);
+  margin-bottom: 8px;
+}
+
+/* ─────────────────────────────────────────────────────
+   COMBINED CARD — heatmap + horizontal line + overview
+   ───────────────────────────────────────────────────── */
+.contrib-combined-card {
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.contrib-combined-card__heatmap {
+  padding: 16px;
+}
+
+/* Horizontal divider separating heatmap from activity overview */
+.contrib-combined-card__divider {
+  border: none;
+  border-top: 1px solid var(--color-border-default);
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────────────
+   HEATMAP — scroll wrapper for mobile
+   ───────────────────────────────────────────────────── */
+.contrib-graph__scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.contrib-graph__scroll-inner {
+  min-width: 660px;
+}
+
+/* Legend row */
+.contrib-graph__legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.contrib-graph__legend-link {
+  font-size: 11px;
+  color: var(--color-fg-muted);
+  text-decoration: none;
+}
+
+.contrib-graph__legend-link:hover {
+  text-decoration: underline;
+  color: var(--color-accent-fg);
+}
+
+.contrib-graph__legend-colors {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.contrib-graph__legend-label {
+  font-size: 11px;
+  color: var(--color-fg-muted);
+}
+
+.contrib-graph__legend-square {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.contrib-graph__loading {
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-fg-muted);
+  font-size: 13px;
+  gap: 8px;
+}
+
+.contrib-graph__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-border-default);
+  border-top-color: var(--color-accent-fg);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─────────────────────────────────────────────────────
+   ACTIVITY OVERVIEW (inside combined card)
+   ───────────────────────────────────────────────────── */
+.activity-overview {
+  display: flex;
+  align-items: stretch;
+  min-height: 280px;
+}
+
+/* Left panel: org badge + heading + repo list */
+.activity-overview__left {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Org badge: coloured avatar + @username */
+/* Org badges — only rendered when contributions to external orgs exist */
+.activity-overview__org-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.activity-overview__org-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: 20px;
+  padding: 3px 10px 3px 4px;
+  width: fit-content;
+}
+
+.activity-overview__org-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0ea5e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.activity-overview__org-name {
+  font-size: 12px;
+  color: var(--color-fg-default);
+  font-weight: 500;
+}
+
+.activity-overview__heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-fg-default);
+  margin: 0;
+}
+
+/* Repo contribution list */
+.activity-overview__repos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity-overview__repo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.activity-overview__repo-text {
+  font-size: 13px;
+  color: var(--color-fg-muted);
+  line-height: 1.6;
+}
+
+.activity-overview__repo-link {
+  color: var(--color-accent-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.activity-overview__repo-link:hover {
+  text-decoration: underline;
+}
+
+.activity-overview__empty-text {
+  font-size: 13px;
+  color: var(--color-fg-muted);
+}
+
+/* Vertical divider */
+.activity-overview__divider {
+  width: 1px;
+  background-color: var(--color-border-default);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+/* Right panel: SVG cross-axis chart */
+.activity-overview__right {
+  flex: 1.2;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────────────────
+   YEAR SELECTOR — vertical column on the right
+   ───────────────────────────────────────────────────── */
+.contrib-section__year-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  padding-top: 36px;
+  /* align with top of card (below title) */
+}
+
+.contrib-section__year-btn {
+  display: block;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: var(--color-fg-muted);
+  cursor: pointer;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-family: inherit;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+  min-width: 60px;
+}
+
+.contrib-section__year-btn:hover:not(.contrib-section__year-btn--active) {
+  background-color: var(--color-neutral-muted);
+  color: var(--color-fg-default);
+}
+
+.contrib-section__year-btn--active {
+  background-color: var(--color-accent-emphasis);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────
+   CONTRIBUTION ACTIVITY — same width as the card
+   (it lives inside .contrib-section__main-col)
+   ───────────────────────────────────────────────────── */
+.contrib-activity {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.contrib-activity__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-fg-default);
+  margin-bottom: 16px;
+}
+
+.contrib-activity__month-block {
+  margin-bottom: 8px;
+}
+
+/* "February 2026 ────" */
+.contrib-activity__month-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.contrib-activity__month-name {
+  font-size: 14px;
+  color: var(--color-fg-default);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.contrib-activity__month-year {
+  font-weight: 400;
+  color: var(--color-fg-muted);
+}
+
+.contrib-activity__month-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border-default);
+}
+
+.contrib-activity__empty {
+  font-size: 14px;
+  color: var(--color-fg-muted);
+  padding: 8px 0 24px;
+}
+
+/* Timeline row */
+.contrib-activity__timeline {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 4px 0 12px;
+}
+
+.contrib-activity__timeline-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.contrib-activity__timeline-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contrib-activity__timeline-line {
+  width: 1px;
+  flex: 1;
+  min-height: 16px;
+  background-color: var(--color-border-default);
+  margin-top: 4px;
+}
+
+.contrib-activity__entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.contrib-activity__entry-text {
+  font-size: 14px;
+  color: var(--color-fg-default);
+  flex: 1;
+}
+
+.contrib-activity__entry-dates {
+  font-size: 12px;
+  color: var(--color-fg-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.contrib-activity__more-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-accent-fg);
+  background-color: transparent;
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s, border-color 0.15s;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+.contrib-activity__more-btn:hover {
+  background-color: var(--color-neutral-muted);
+  border-color: var(--color-fg-muted);
+}
+
+/* ─────────────────────────────────────────────────────
+   FOOTER
+   ───────────────────────────────────────────────────── */
+/* Footer styles moved to src/components/layout/Footer.css */
+
+/* ─────────────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .contrib-section__graph-row {
+    gap: 8px;
+  }
+
+  .contrib-section__year-col {
+    padding-top: 32px;
+  }
+
+  .contrib-section__year-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+    min-width: 46px;
+  }
+
+  /* Activity overview stacks vertically */
+  .activity-overview {
+    flex-direction: column;
+    min-height: unset;
+  }
+
+  .activity-overview__divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .activity-overview__left {
+    padding: 12px;
+  }
+
+  .activity-overview__right {
+    padding: 8px;
+    flex: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .contrib-section__year-col {
+    gap: 1px;
+  }
+
+  .contrib-section__year-btn {
+    padding: 3px 6px;
+    font-size: 11px;
+    min-width: 38px;
+  }
+}
